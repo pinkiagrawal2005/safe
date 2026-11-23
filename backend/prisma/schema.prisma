@@ -1,0 +1,128 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model attempt {
+  attempt_id         String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  question_id        String?             @db.Uuid
+  user_answer        String?
+  is_correct         Boolean?
+  score              Decimal?            @db.Decimal(5, 2)
+  answered_at        DateTime?           @db.Timestamp(6)
+  session_id         String?             @db.Uuid
+  questions          questions?          @relation(fields: [question_id], references: [question_id], onDelete: NoAction, onUpdate: NoAction)
+  interview_sessions interview_sessions? @relation(fields: [session_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_attempt_session")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model feedback {
+  id                 String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  session_id         String?             @db.Uuid
+  rating             Int?
+  comment            String?
+  created_at         DateTime?           @db.Timestamp(6)
+  interview_sessions interview_sessions? @relation(fields: [session_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_feedback_session")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model interview_sessions {
+  id            String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  interview_id  String?     @db.Uuid
+  session_type  String?     @db.VarChar(20)
+  started_at    DateTime?   @db.Timestamp(6)
+  ended_at      DateTime?   @db.Timestamp(6)
+  duration_sec  Int?
+  status        String?     @db.VarChar(20)
+  overall_score Decimal?    @db.Decimal(5, 2)
+  attempt       attempt[]
+  feedback      feedback[]
+  interviews    interviews? @relation(fields: [interview_id], references: [interview_id], onDelete: NoAction, onUpdate: NoAction)
+  questions     questions[]
+}
+
+model interviews {
+  interview_id       String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id            Int
+  title              String?              @db.VarChar(100)
+  job_role           String?              @db.VarChar(100)
+  difficulty_level   String?              @db.VarChar(20)
+  status             String?              @default("created") @db.VarChar
+  created_at         DateTime?            @default(now()) @db.Timestamp(6)
+  updated_at         DateTime?            @default(now()) @db.Timestamp(6)
+  interview_sessions interview_sessions[]
+  users              users                @relation(fields: [user_id], references: [user_id], onDelete: NoAction, onUpdate: NoAction)
+  question_types Json?
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model questions {
+  question_id        String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  question_type      String?             @db.VarChar(20)
+  question_text      String?
+  options            Json?
+  correct_answer     String?
+  explanation        String?
+  marks              Int?
+  session_id         String?             @db.Uuid
+  attempt            attempt[]
+  interview_sessions interview_sessions? @relation(fields: [session_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_questions_session")
+  difficulty_level String? @db.VarChar(20)
+topic             String?
+bank_question_id  String? @db.Uuid
+
+question_bank question_bank? @relation(fields: [bank_question_id], references: [bank_question_id], onDelete: SetNull)
+
+}
+
+model userprogress {
+  user_progress_id String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id          Int       @unique(map: "unique_user_progress")
+  total_interviews Int?      @default(0)
+  avg_score        Decimal?  @db.Decimal(5, 2)
+  strength         String?
+  improvement_area String?
+  last_practice    DateTime? @db.Timestamp(6)
+  users            users     @relation(fields: [user_id], references: [user_id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model users {
+  user_id       Int           @id @default(autoincrement())
+  name          String?       @db.VarChar(100)
+  password_hash String?       @db.VarChar(255)
+  email         String?       @unique @db.VarChar(100)
+  role          String?       @default("USER") @db.VarChar(20)
+  created_at    DateTime?     @default(now()) @db.Timestamp(6)
+  last_login    DateTime?     @default(now()) @db.Timestamp(6)
+  interviews    interviews[]
+  userprogress  userprogress?
+}
+
+model question_bank {
+  bank_question_id String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+
+  question_type    String?  @db.VarChar(20)
+  question_text    String?
+  options          Json?
+  correct_answer   String?
+  explanation      String?
+  marks            Int?
+
+  difficulty_level String?  @db.VarChar(20)
+  topic            String?
+
+  source_type      String   @default("CURATED") @db.VarChar(20)
+  is_verified      Boolean  @default(false)
+
+  created_at       DateTime @default(now()) @db.Timestamp(6)
+  updated_at       DateTime @default(now()) @updatedAt @db.Timestamp(6)
+
+  questions        questions[]
+
+  @@index([question_type, difficulty_level])
+  @@index([topic])
+}

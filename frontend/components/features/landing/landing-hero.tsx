@@ -5,6 +5,7 @@ import { landingContent } from "@/content/landing";
 import { fadeUp, staggerParent } from "@/components/motion/variants";
 import { StudentIllustration } from "./student-illustration";
 import { FloatingCards } from "./floating-cards";
+import Link from "next/link";
 
 export function LandingHero() {
   const { hero } = landingContent;
@@ -42,6 +43,29 @@ export function LandingHero() {
           {hero.subtitle}
         </motion.p>
       </motion.div>
+      
+      <motion.div
+  variants={fadeUp}
+  className="mt-7 flex flex-wrap justify-center gap-4"
+>
+  <Link
+    href="/signup"
+    className="rounded-full bg-violet-600 px-7 py-3
+    text-sm font-semibold text-white shadow-lg
+    shadow-violet-500/20 transition hover:bg-violet-700"
+  >
+    Start Practising →
+  </Link>
+
+  <Link
+    href="#resources"
+    className="rounded-full border border-slate-300
+    bg-white px-7 py-3 text-sm font-semibold
+    text-slate-700 transition hover:bg-slate-50"
+  >
+    Explore Features
+  </Link>
+</motion.div>
 
       <div className="relative z-10 mx-auto mt-14 max-w-6xl lg:h-[640px]">
         <div className="mx-auto w-full max-w-[340px] lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2">

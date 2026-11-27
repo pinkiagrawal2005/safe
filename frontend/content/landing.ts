@@ -1,10 +1,14 @@
 export const landingContent = {
-  nav: [
-    { label: "Use Cases", href: "#use-cases" },
-    { label: "Resources", href: "#resources" },
-    { label: "Pricing", href: "#pricing" },
-    { label: "Contact Us", href: "#contact" },
-  ],
+
+nav: [
+  { label: "Home", href: "/#use-cases" },
+  { label: "Practice", href: "/#resources" },
+  { label: "Features", href: "/#features" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Log in", href: "/login" },
+  { label: "Sign up", href: "/signup" },
+],
+
   hero: {
     eyebrow: "Built around you",
     titleLead: "Your prep.",
@@ -76,5 +80,61 @@ export const landingContent = {
       },
     ],
   },
+  
+  features: {
+  title: "Everything you need to crack your next interview",
+  description:
+    "One platform for smarter interview preparation.",
+  items: [
+    {
+      title: "AI Mock Interviews",
+      description:
+        "Practice with an AI interviewer in a realistic environment.",
+      icon: "brain",
+    },
+    {
+      title: "Resume Analysis",
+      description:
+        "Get insights into your resume and identify improvement areas.",
+      icon: "file",
+    },
+    {
+      title: "Voice Practice",
+      description:
+        "Improve your confidence and communication through speaking practice.",
+      icon: "mic",
+    },
+    {
+      title: "Performance Reports",
+      description:
+        "Understand your strengths and track areas that need improvement.",
+      icon: "chart",
+    },
+  ],
+},
+
+  faq: {
+    title: "Frequently Asked Questions",
+    description: "Everything you need to know about MockInterview AI.",
+    items: [
+      {
+        question: "What is MockInterview AI?",
+        answer: "It is an AI-powered platform designed to help you practise interviews and improve your performance.",
+      },
+      {
+        question: "Can I practise company-specific interviews?",
+        answer: "Yes, you can prepare for interviews based on your target company and role.",
+      },
+      {
+        question: "Can I upload my resume?",
+        answer: "Yes, you can use your resume to personalize your interview preparation.",
+      },
+      {
+        question: "Will I get feedback after an interview?",
+        answer: "Yes, the platform provides structured feedback to help you identify areas for improvement.",
+      },
+    ],
+  },
+
 } as const;
 

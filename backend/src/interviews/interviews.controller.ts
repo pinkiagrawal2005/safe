@@ -110,6 +110,20 @@ export class InterviewsController {
     );
   }
 
+  // GENERATE 10 INTERVIEW QUESTIONS
+@UseGuards(JwtAuthGuard)
+@Post(':id/sessions/:sessionId/generate-questions')
+generateQuestions(
+  @Req() req: any,
+  @Param('id') interviewId: string,
+  @Param('sessionId') sessionId: string,
+) {
+  return this.interviewsService.generateQuestions(
+    req.user.userId,
+    interviewId,
+    sessionId,
+  );
+}
   // GET ALL SESSIONS
   @UseGuards(JwtAuthGuard)
   @Get(':id/sessions')

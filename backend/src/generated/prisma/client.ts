@@ -74,3 +74,8 @@ export type userprogress = Prisma.userprogressModel
  * 
  */
 export type users = Prisma.usersModel
+/**
+ * Model question_bank
+ * 
+ */
+export type question_bank = Prisma.question_bankModel

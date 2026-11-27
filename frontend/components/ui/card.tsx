@@ -1,3 +1,4 @@
+
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
@@ -11,7 +12,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-black/[.08] bg-white p-6 shadow-sm dark:border-white/[.145] dark:bg-white/[.03]",
+        "rounded-2xl border border-slate-200 bg-white p-6 shadow-sm shadow-violet-500/5",
         className,
       )}
     >

@@ -65,6 +65,7 @@ export type InterviewsCountAggregateOutputType = {
   status: number
   created_at: number
   updated_at: number
+  question_types: number
   _all: number
 }
 
@@ -108,6 +109,7 @@ export type InterviewsCountAggregateInputType = {
   status?: true
   created_at?: true
   updated_at?: true
+  question_types?: true
   _all?: true
 }
 
@@ -206,6 +208,7 @@ export type InterviewsGroupByOutputType = {
   status: string | null
   created_at: Date | null
   updated_at: Date | null
+  question_types: runtime.JsonValue | null
   _count: InterviewsCountAggregateOutputType | null
   _avg: InterviewsAvgAggregateOutputType | null
   _sum: InterviewsSumAggregateOutputType | null
@@ -240,6 +243,7 @@ export type interviewsWhereInput = {
   status?: Prisma.StringNullableFilter<"interviews"> | string | null
   created_at?: Prisma.DateTimeNullableFilter<"interviews"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"interviews"> | Date | string | null
+  question_types?: Prisma.JsonNullableFilter<"interviews">
   interview_sessions?: Prisma.Interview_sessionsListRelationFilter
   users?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
 }
@@ -253,6 +257,7 @@ export type interviewsOrderByWithRelationInput = {
   status?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  question_types?: Prisma.SortOrderInput | Prisma.SortOrder
   interview_sessions?: Prisma.interview_sessionsOrderByRelationAggregateInput
   users?: Prisma.usersOrderByWithRelationInput
 }
@@ -269,6 +274,7 @@ export type interviewsWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.StringNullableFilter<"interviews"> | string | null
   created_at?: Prisma.DateTimeNullableFilter<"interviews"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"interviews"> | Date | string | null
+  question_types?: Prisma.JsonNullableFilter<"interviews">
   interview_sessions?: Prisma.Interview_sessionsListRelationFilter
   users?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
 }, "interview_id">
@@ -282,6 +288,7 @@ export type interviewsOrderByWithAggregationInput = {
   status?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  question_types?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.interviewsCountOrderByAggregateInput
   _avg?: Prisma.interviewsAvgOrderByAggregateInput
   _max?: Prisma.interviewsMaxOrderByAggregateInput
@@ -301,6 +308,7 @@ export type interviewsScalarWhereWithAggregatesInput = {
   status?: Prisma.StringNullableWithAggregatesFilter<"interviews"> | string | null
   created_at?: Prisma.DateTimeNullableWithAggregatesFilter<"interviews"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableWithAggregatesFilter<"interviews"> | Date | string | null
+  question_types?: Prisma.JsonNullableWithAggregatesFilter<"interviews">
 }
 
 export type interviewsCreateInput = {
@@ -311,6 +319,7 @@ export type interviewsCreateInput = {
   status?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  question_types?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   interview_sessions?: Prisma.interview_sessionsCreateNestedManyWithoutInterviewsInput
   users: Prisma.usersCreateNestedOneWithoutInterviewsInput
 }
@@ -324,6 +333,7 @@ export type interviewsUncheckedCreateInput = {
   status?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  question_types?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   interview_sessions?: Prisma.interview_sessionsUncheckedCreateNestedManyWithoutInterviewsInput
 }
 
@@ -335,6 +345,7 @@ export type interviewsUpdateInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  question_types?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   interview_sessions?: Prisma.interview_sessionsUpdateManyWithoutInterviewsNestedInput
   users?: Prisma.usersUpdateOneRequiredWithoutInterviewsNestedInput
 }
@@ -348,6 +359,7 @@ export type interviewsUncheckedUpdateInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  question_types?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   interview_sessions?: Prisma.interview_sessionsUncheckedUpdateManyWithoutInterviewsNestedInput
 }
 
@@ -360,6 +372,7 @@ export type interviewsCreateManyInput = {
   status?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  question_types?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type interviewsUpdateManyMutationInput = {
@@ -370,6 +383,7 @@ export type interviewsUpdateManyMutationInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  question_types?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type interviewsUncheckedUpdateManyInput = {
@@ -381,6 +395,7 @@ export type interviewsUncheckedUpdateManyInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  question_types?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type InterviewsNullableScalarRelationFilter = {
@@ -397,6 +412,7 @@ export type interviewsCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
+  question_types?: Prisma.SortOrder
 }
 
 export type interviewsAvgOrderByAggregateInput = {
@@ -513,6 +529,7 @@ export type interviewsCreateWithoutInterview_sessionsInput = {
   status?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  question_types?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   users: Prisma.usersCreateNestedOneWithoutInterviewsInput
 }
 
@@ -525,6 +542,7 @@ export type interviewsUncheckedCreateWithoutInterview_sessionsInput = {
   status?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  question_types?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type interviewsCreateOrConnectWithoutInterview_sessionsInput = {
@@ -551,6 +569,7 @@ export type interviewsUpdateWithoutInterview_sessionsInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  question_types?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   users?: Prisma.usersUpdateOneRequiredWithoutInterviewsNestedInput
 }
 
@@ -563,6 +582,7 @@ export type interviewsUncheckedUpdateWithoutInterview_sessionsInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  question_types?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type interviewsCreateWithoutUsersInput = {
@@ -573,6 +593,7 @@ export type interviewsCreateWithoutUsersInput = {
   status?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  question_types?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   interview_sessions?: Prisma.interview_sessionsCreateNestedManyWithoutInterviewsInput
 }
 
@@ -584,6 +605,7 @@ export type interviewsUncheckedCreateWithoutUsersInput = {
   status?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  question_types?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   interview_sessions?: Prisma.interview_sessionsUncheckedCreateNestedManyWithoutInterviewsInput
 }
 
@@ -625,6 +647,7 @@ export type interviewsScalarWhereInput = {
   status?: Prisma.StringNullableFilter<"interviews"> | string | null
   created_at?: Prisma.DateTimeNullableFilter<"interviews"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"interviews"> | Date | string | null
+  question_types?: Prisma.JsonNullableFilter<"interviews">
 }
 
 export type interviewsCreateManyUsersInput = {
@@ -635,6 +658,7 @@ export type interviewsCreateManyUsersInput = {
   status?: string | null
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  question_types?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type interviewsUpdateWithoutUsersInput = {
@@ -645,6 +669,7 @@ export type interviewsUpdateWithoutUsersInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  question_types?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   interview_sessions?: Prisma.interview_sessionsUpdateManyWithoutInterviewsNestedInput
 }
 
@@ -656,6 +681,7 @@ export type interviewsUncheckedUpdateWithoutUsersInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  question_types?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   interview_sessions?: Prisma.interview_sessionsUncheckedUpdateManyWithoutInterviewsNestedInput
 }
 
@@ -667,6 +693,7 @@ export type interviewsUncheckedUpdateManyWithoutUsersInput = {
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  question_types?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 
@@ -709,6 +736,7 @@ export type interviewsSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
+  question_types?: boolean
   interview_sessions?: boolean | Prisma.interviews$interview_sessionsArgs<ExtArgs>
   users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.InterviewsCountOutputTypeDefaultArgs<ExtArgs>
@@ -723,6 +751,7 @@ export type interviewsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
+  question_types?: boolean
   users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["interviews"]>
 
@@ -735,6 +764,7 @@ export type interviewsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
+  question_types?: boolean
   users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["interviews"]>
 
@@ -747,9 +777,10 @@ export type interviewsSelectScalar = {
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
+  question_types?: boolean
 }
 
-export type interviewsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"interview_id" | "user_id" | "title" | "job_role" | "difficulty_level" | "status" | "created_at" | "updated_at", ExtArgs["result"]["interviews"]>
+export type interviewsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"interview_id" | "user_id" | "title" | "job_role" | "difficulty_level" | "status" | "created_at" | "updated_at" | "question_types", ExtArgs["result"]["interviews"]>
 export type interviewsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   interview_sessions?: boolean | Prisma.interviews$interview_sessionsArgs<ExtArgs>
   users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
@@ -777,6 +808,7 @@ export type $interviewsPayload<ExtArgs extends runtime.Types.Extensions.Internal
     status: string | null
     created_at: Date | null
     updated_at: Date | null
+    question_types: runtime.JsonValue | null
   }, ExtArgs["result"]["interviews"]>
   composites: {}
 }
@@ -1210,6 +1242,7 @@ export interface interviewsFieldRefs {
   readonly status: Prisma.FieldRef<"interviews", 'String'>
   readonly created_at: Prisma.FieldRef<"interviews", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"interviews", 'DateTime'>
+  readonly question_types: Prisma.FieldRef<"interviews", 'Json'>
 }
     
 

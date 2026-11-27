@@ -57,7 +57,8 @@ export const ModelName = {
   interviews: 'interviews',
   questions: 'questions',
   userprogress: 'userprogress',
-  users: 'users'
+  users: 'users',
+  question_bank: 'question_bank'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -82,6 +83,7 @@ export const AttemptScalarFieldEnum = {
   user_answer: 'user_answer',
   is_correct: 'is_correct',
   score: 'score',
+  evaluation: 'evaluation',
   answered_at: 'answered_at',
   session_id: 'session_id'
 } as const
@@ -122,7 +124,8 @@ export const InterviewsScalarFieldEnum = {
   difficulty_level: 'difficulty_level',
   status: 'status',
   created_at: 'created_at',
-  updated_at: 'updated_at'
+  updated_at: 'updated_at',
+  question_types: 'question_types'
 } as const
 
 export type InterviewsScalarFieldEnum = (typeof InterviewsScalarFieldEnum)[keyof typeof InterviewsScalarFieldEnum]
@@ -136,7 +139,10 @@ export const QuestionsScalarFieldEnum = {
   correct_answer: 'correct_answer',
   explanation: 'explanation',
   marks: 'marks',
-  session_id: 'session_id'
+  session_id: 'session_id',
+  difficulty_level: 'difficulty_level',
+  topic: 'topic',
+  bank_question_id: 'bank_question_id'
 } as const
 
 export type QuestionsScalarFieldEnum = (typeof QuestionsScalarFieldEnum)[keyof typeof QuestionsScalarFieldEnum]
@@ -168,6 +174,25 @@ export const UsersScalarFieldEnum = {
 export type UsersScalarFieldEnum = (typeof UsersScalarFieldEnum)[keyof typeof UsersScalarFieldEnum]
 
 
+export const Question_bankScalarFieldEnum = {
+  bank_question_id: 'bank_question_id',
+  question_type: 'question_type',
+  question_text: 'question_text',
+  options: 'options',
+  correct_answer: 'correct_answer',
+  explanation: 'explanation',
+  marks: 'marks',
+  difficulty_level: 'difficulty_level',
+  topic: 'topic',
+  source_type: 'source_type',
+  is_verified: 'is_verified',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Question_bankScalarFieldEnum = (typeof Question_bankScalarFieldEnum)[keyof typeof Question_bankScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -192,14 +217,6 @@ export const QueryMode = {
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
-export const NullsOrder = {
-  first: 'first',
-  last: 'last'
-} as const
-
-export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
-
-
 export const JsonNullValueFilter = {
   DbNull: DbNull,
   JsonNull: JsonNull,
@@ -207,4 +224,12 @@ export const JsonNullValueFilter = {
 } as const
 
 export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 

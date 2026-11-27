@@ -6,6 +6,7 @@ import { AuthModule } from './auth/auth.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { UsersModule } from './users/users.module';
 import { InterviewsModule } from './interviews/interviews.module';
+import { QuestionBankModule } from './question-bank/question-bank.module';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -23,6 +24,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     PrismaModule,
     UsersModule,
     InterviewsModule,
+    QuestionBankModule,
   ],
 
   controllers: [AppController],

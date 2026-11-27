@@ -42,6 +42,9 @@ export type QuestionsMinAggregateOutputType = {
   explanation: string | null
   marks: number | null
   session_id: string | null
+  difficulty_level: string | null
+  topic: string | null
+  bank_question_id: string | null
 }
 
 export type QuestionsMaxAggregateOutputType = {
@@ -52,6 +55,9 @@ export type QuestionsMaxAggregateOutputType = {
   explanation: string | null
   marks: number | null
   session_id: string | null
+  difficulty_level: string | null
+  topic: string | null
+  bank_question_id: string | null
 }
 
 export type QuestionsCountAggregateOutputType = {
@@ -63,6 +69,9 @@ export type QuestionsCountAggregateOutputType = {
   explanation: number
   marks: number
   session_id: number
+  difficulty_level: number
+  topic: number
+  bank_question_id: number
   _all: number
 }
 
@@ -83,6 +92,9 @@ export type QuestionsMinAggregateInputType = {
   explanation?: true
   marks?: true
   session_id?: true
+  difficulty_level?: true
+  topic?: true
+  bank_question_id?: true
 }
 
 export type QuestionsMaxAggregateInputType = {
@@ -93,6 +105,9 @@ export type QuestionsMaxAggregateInputType = {
   explanation?: true
   marks?: true
   session_id?: true
+  difficulty_level?: true
+  topic?: true
+  bank_question_id?: true
 }
 
 export type QuestionsCountAggregateInputType = {
@@ -104,6 +119,9 @@ export type QuestionsCountAggregateInputType = {
   explanation?: true
   marks?: true
   session_id?: true
+  difficulty_level?: true
+  topic?: true
+  bank_question_id?: true
   _all?: true
 }
 
@@ -202,6 +220,9 @@ export type QuestionsGroupByOutputType = {
   explanation: string | null
   marks: number | null
   session_id: string | null
+  difficulty_level: string | null
+  topic: string | null
+  bank_question_id: string | null
   _count: QuestionsCountAggregateOutputType | null
   _avg: QuestionsAvgAggregateOutputType | null
   _sum: QuestionsSumAggregateOutputType | null
@@ -236,8 +257,12 @@ export type questionsWhereInput = {
   explanation?: Prisma.StringNullableFilter<"questions"> | string | null
   marks?: Prisma.IntNullableFilter<"questions"> | number | null
   session_id?: Prisma.UuidNullableFilter<"questions"> | string | null
+  difficulty_level?: Prisma.StringNullableFilter<"questions"> | string | null
+  topic?: Prisma.StringNullableFilter<"questions"> | string | null
+  bank_question_id?: Prisma.UuidNullableFilter<"questions"> | string | null
   attempt?: Prisma.AttemptListRelationFilter
   interview_sessions?: Prisma.XOR<Prisma.Interview_sessionsNullableScalarRelationFilter, Prisma.interview_sessionsWhereInput> | null
+  question_bank?: Prisma.XOR<Prisma.Question_bankNullableScalarRelationFilter, Prisma.question_bankWhereInput> | null
 }
 
 export type questionsOrderByWithRelationInput = {
@@ -249,8 +274,12 @@ export type questionsOrderByWithRelationInput = {
   explanation?: Prisma.SortOrderInput | Prisma.SortOrder
   marks?: Prisma.SortOrderInput | Prisma.SortOrder
   session_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  difficulty_level?: Prisma.SortOrderInput | Prisma.SortOrder
+  topic?: Prisma.SortOrderInput | Prisma.SortOrder
+  bank_question_id?: Prisma.SortOrderInput | Prisma.SortOrder
   attempt?: Prisma.attemptOrderByRelationAggregateInput
   interview_sessions?: Prisma.interview_sessionsOrderByWithRelationInput
+  question_bank?: Prisma.question_bankOrderByWithRelationInput
 }
 
 export type questionsWhereUniqueInput = Prisma.AtLeast<{
@@ -265,8 +294,12 @@ export type questionsWhereUniqueInput = Prisma.AtLeast<{
   explanation?: Prisma.StringNullableFilter<"questions"> | string | null
   marks?: Prisma.IntNullableFilter<"questions"> | number | null
   session_id?: Prisma.UuidNullableFilter<"questions"> | string | null
+  difficulty_level?: Prisma.StringNullableFilter<"questions"> | string | null
+  topic?: Prisma.StringNullableFilter<"questions"> | string | null
+  bank_question_id?: Prisma.UuidNullableFilter<"questions"> | string | null
   attempt?: Prisma.AttemptListRelationFilter
   interview_sessions?: Prisma.XOR<Prisma.Interview_sessionsNullableScalarRelationFilter, Prisma.interview_sessionsWhereInput> | null
+  question_bank?: Prisma.XOR<Prisma.Question_bankNullableScalarRelationFilter, Prisma.question_bankWhereInput> | null
 }, "question_id">
 
 export type questionsOrderByWithAggregationInput = {
@@ -278,6 +311,9 @@ export type questionsOrderByWithAggregationInput = {
   explanation?: Prisma.SortOrderInput | Prisma.SortOrder
   marks?: Prisma.SortOrderInput | Prisma.SortOrder
   session_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  difficulty_level?: Prisma.SortOrderInput | Prisma.SortOrder
+  topic?: Prisma.SortOrderInput | Prisma.SortOrder
+  bank_question_id?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.questionsCountOrderByAggregateInput
   _avg?: Prisma.questionsAvgOrderByAggregateInput
   _max?: Prisma.questionsMaxOrderByAggregateInput
@@ -297,6 +333,9 @@ export type questionsScalarWhereWithAggregatesInput = {
   explanation?: Prisma.StringNullableWithAggregatesFilter<"questions"> | string | null
   marks?: Prisma.IntNullableWithAggregatesFilter<"questions"> | number | null
   session_id?: Prisma.UuidNullableWithAggregatesFilter<"questions"> | string | null
+  difficulty_level?: Prisma.StringNullableWithAggregatesFilter<"questions"> | string | null
+  topic?: Prisma.StringNullableWithAggregatesFilter<"questions"> | string | null
+  bank_question_id?: Prisma.UuidNullableWithAggregatesFilter<"questions"> | string | null
 }
 
 export type questionsCreateInput = {
@@ -307,8 +346,11 @@ export type questionsCreateInput = {
   correct_answer?: string | null
   explanation?: string | null
   marks?: number | null
+  difficulty_level?: string | null
+  topic?: string | null
   attempt?: Prisma.attemptCreateNestedManyWithoutQuestionsInput
   interview_sessions?: Prisma.interview_sessionsCreateNestedOneWithoutQuestionsInput
+  question_bank?: Prisma.question_bankCreateNestedOneWithoutQuestionsInput
 }
 
 export type questionsUncheckedCreateInput = {
@@ -320,6 +362,9 @@ export type questionsUncheckedCreateInput = {
   explanation?: string | null
   marks?: number | null
   session_id?: string | null
+  difficulty_level?: string | null
+  topic?: string | null
+  bank_question_id?: string | null
   attempt?: Prisma.attemptUncheckedCreateNestedManyWithoutQuestionsInput
 }
 
@@ -331,8 +376,11 @@ export type questionsUpdateInput = {
   correct_answer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   marks?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  difficulty_level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attempt?: Prisma.attemptUpdateManyWithoutQuestionsNestedInput
   interview_sessions?: Prisma.interview_sessionsUpdateOneWithoutQuestionsNestedInput
+  question_bank?: Prisma.question_bankUpdateOneWithoutQuestionsNestedInput
 }
 
 export type questionsUncheckedUpdateInput = {
@@ -344,6 +392,9 @@ export type questionsUncheckedUpdateInput = {
   explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   marks?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  difficulty_level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bank_question_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attempt?: Prisma.attemptUncheckedUpdateManyWithoutQuestionsNestedInput
 }
 
@@ -356,6 +407,9 @@ export type questionsCreateManyInput = {
   explanation?: string | null
   marks?: number | null
   session_id?: string | null
+  difficulty_level?: string | null
+  topic?: string | null
+  bank_question_id?: string | null
 }
 
 export type questionsUpdateManyMutationInput = {
@@ -366,6 +420,8 @@ export type questionsUpdateManyMutationInput = {
   correct_answer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   marks?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  difficulty_level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type questionsUncheckedUpdateManyInput = {
@@ -377,6 +433,9 @@ export type questionsUncheckedUpdateManyInput = {
   explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   marks?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  difficulty_level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bank_question_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type QuestionsNullableScalarRelationFilter = {
@@ -403,6 +462,9 @@ export type questionsCountOrderByAggregateInput = {
   explanation?: Prisma.SortOrder
   marks?: Prisma.SortOrder
   session_id?: Prisma.SortOrder
+  difficulty_level?: Prisma.SortOrder
+  topic?: Prisma.SortOrder
+  bank_question_id?: Prisma.SortOrder
 }
 
 export type questionsAvgOrderByAggregateInput = {
@@ -417,6 +479,9 @@ export type questionsMaxOrderByAggregateInput = {
   explanation?: Prisma.SortOrder
   marks?: Prisma.SortOrder
   session_id?: Prisma.SortOrder
+  difficulty_level?: Prisma.SortOrder
+  topic?: Prisma.SortOrder
+  bank_question_id?: Prisma.SortOrder
 }
 
 export type questionsMinOrderByAggregateInput = {
@@ -427,6 +492,9 @@ export type questionsMinOrderByAggregateInput = {
   explanation?: Prisma.SortOrder
   marks?: Prisma.SortOrder
   session_id?: Prisma.SortOrder
+  difficulty_level?: Prisma.SortOrder
+  topic?: Prisma.SortOrder
+  bank_question_id?: Prisma.SortOrder
 }
 
 export type questionsSumOrderByAggregateInput = {
@@ -491,6 +559,48 @@ export type questionsUncheckedUpdateManyWithoutInterview_sessionsNestedInput = {
   deleteMany?: Prisma.questionsScalarWhereInput | Prisma.questionsScalarWhereInput[]
 }
 
+export type questionsCreateNestedManyWithoutQuestion_bankInput = {
+  create?: Prisma.XOR<Prisma.questionsCreateWithoutQuestion_bankInput, Prisma.questionsUncheckedCreateWithoutQuestion_bankInput> | Prisma.questionsCreateWithoutQuestion_bankInput[] | Prisma.questionsUncheckedCreateWithoutQuestion_bankInput[]
+  connectOrCreate?: Prisma.questionsCreateOrConnectWithoutQuestion_bankInput | Prisma.questionsCreateOrConnectWithoutQuestion_bankInput[]
+  createMany?: Prisma.questionsCreateManyQuestion_bankInputEnvelope
+  connect?: Prisma.questionsWhereUniqueInput | Prisma.questionsWhereUniqueInput[]
+}
+
+export type questionsUncheckedCreateNestedManyWithoutQuestion_bankInput = {
+  create?: Prisma.XOR<Prisma.questionsCreateWithoutQuestion_bankInput, Prisma.questionsUncheckedCreateWithoutQuestion_bankInput> | Prisma.questionsCreateWithoutQuestion_bankInput[] | Prisma.questionsUncheckedCreateWithoutQuestion_bankInput[]
+  connectOrCreate?: Prisma.questionsCreateOrConnectWithoutQuestion_bankInput | Prisma.questionsCreateOrConnectWithoutQuestion_bankInput[]
+  createMany?: Prisma.questionsCreateManyQuestion_bankInputEnvelope
+  connect?: Prisma.questionsWhereUniqueInput | Prisma.questionsWhereUniqueInput[]
+}
+
+export type questionsUpdateManyWithoutQuestion_bankNestedInput = {
+  create?: Prisma.XOR<Prisma.questionsCreateWithoutQuestion_bankInput, Prisma.questionsUncheckedCreateWithoutQuestion_bankInput> | Prisma.questionsCreateWithoutQuestion_bankInput[] | Prisma.questionsUncheckedCreateWithoutQuestion_bankInput[]
+  connectOrCreate?: Prisma.questionsCreateOrConnectWithoutQuestion_bankInput | Prisma.questionsCreateOrConnectWithoutQuestion_bankInput[]
+  upsert?: Prisma.questionsUpsertWithWhereUniqueWithoutQuestion_bankInput | Prisma.questionsUpsertWithWhereUniqueWithoutQuestion_bankInput[]
+  createMany?: Prisma.questionsCreateManyQuestion_bankInputEnvelope
+  set?: Prisma.questionsWhereUniqueInput | Prisma.questionsWhereUniqueInput[]
+  disconnect?: Prisma.questionsWhereUniqueInput | Prisma.questionsWhereUniqueInput[]
+  delete?: Prisma.questionsWhereUniqueInput | Prisma.questionsWhereUniqueInput[]
+  connect?: Prisma.questionsWhereUniqueInput | Prisma.questionsWhereUniqueInput[]
+  update?: Prisma.questionsUpdateWithWhereUniqueWithoutQuestion_bankInput | Prisma.questionsUpdateWithWhereUniqueWithoutQuestion_bankInput[]
+  updateMany?: Prisma.questionsUpdateManyWithWhereWithoutQuestion_bankInput | Prisma.questionsUpdateManyWithWhereWithoutQuestion_bankInput[]
+  deleteMany?: Prisma.questionsScalarWhereInput | Prisma.questionsScalarWhereInput[]
+}
+
+export type questionsUncheckedUpdateManyWithoutQuestion_bankNestedInput = {
+  create?: Prisma.XOR<Prisma.questionsCreateWithoutQuestion_bankInput, Prisma.questionsUncheckedCreateWithoutQuestion_bankInput> | Prisma.questionsCreateWithoutQuestion_bankInput[] | Prisma.questionsUncheckedCreateWithoutQuestion_bankInput[]
+  connectOrCreate?: Prisma.questionsCreateOrConnectWithoutQuestion_bankInput | Prisma.questionsCreateOrConnectWithoutQuestion_bankInput[]
+  upsert?: Prisma.questionsUpsertWithWhereUniqueWithoutQuestion_bankInput | Prisma.questionsUpsertWithWhereUniqueWithoutQuestion_bankInput[]
+  createMany?: Prisma.questionsCreateManyQuestion_bankInputEnvelope
+  set?: Prisma.questionsWhereUniqueInput | Prisma.questionsWhereUniqueInput[]
+  disconnect?: Prisma.questionsWhereUniqueInput | Prisma.questionsWhereUniqueInput[]
+  delete?: Prisma.questionsWhereUniqueInput | Prisma.questionsWhereUniqueInput[]
+  connect?: Prisma.questionsWhereUniqueInput | Prisma.questionsWhereUniqueInput[]
+  update?: Prisma.questionsUpdateWithWhereUniqueWithoutQuestion_bankInput | Prisma.questionsUpdateWithWhereUniqueWithoutQuestion_bankInput[]
+  updateMany?: Prisma.questionsUpdateManyWithWhereWithoutQuestion_bankInput | Prisma.questionsUpdateManyWithWhereWithoutQuestion_bankInput[]
+  deleteMany?: Prisma.questionsScalarWhereInput | Prisma.questionsScalarWhereInput[]
+}
+
 export type questionsCreateWithoutAttemptInput = {
   question_id?: string
   question_type?: string | null
@@ -499,7 +609,10 @@ export type questionsCreateWithoutAttemptInput = {
   correct_answer?: string | null
   explanation?: string | null
   marks?: number | null
+  difficulty_level?: string | null
+  topic?: string | null
   interview_sessions?: Prisma.interview_sessionsCreateNestedOneWithoutQuestionsInput
+  question_bank?: Prisma.question_bankCreateNestedOneWithoutQuestionsInput
 }
 
 export type questionsUncheckedCreateWithoutAttemptInput = {
@@ -511,6 +624,9 @@ export type questionsUncheckedCreateWithoutAttemptInput = {
   explanation?: string | null
   marks?: number | null
   session_id?: string | null
+  difficulty_level?: string | null
+  topic?: string | null
+  bank_question_id?: string | null
 }
 
 export type questionsCreateOrConnectWithoutAttemptInput = {
@@ -537,7 +653,10 @@ export type questionsUpdateWithoutAttemptInput = {
   correct_answer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   marks?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  difficulty_level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   interview_sessions?: Prisma.interview_sessionsUpdateOneWithoutQuestionsNestedInput
+  question_bank?: Prisma.question_bankUpdateOneWithoutQuestionsNestedInput
 }
 
 export type questionsUncheckedUpdateWithoutAttemptInput = {
@@ -549,6 +668,9 @@ export type questionsUncheckedUpdateWithoutAttemptInput = {
   explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   marks?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  difficulty_level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bank_question_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type questionsCreateWithoutInterview_sessionsInput = {
@@ -559,7 +681,10 @@ export type questionsCreateWithoutInterview_sessionsInput = {
   correct_answer?: string | null
   explanation?: string | null
   marks?: number | null
+  difficulty_level?: string | null
+  topic?: string | null
   attempt?: Prisma.attemptCreateNestedManyWithoutQuestionsInput
+  question_bank?: Prisma.question_bankCreateNestedOneWithoutQuestionsInput
 }
 
 export type questionsUncheckedCreateWithoutInterview_sessionsInput = {
@@ -570,6 +695,9 @@ export type questionsUncheckedCreateWithoutInterview_sessionsInput = {
   correct_answer?: string | null
   explanation?: string | null
   marks?: number | null
+  difficulty_level?: string | null
+  topic?: string | null
+  bank_question_id?: string | null
   attempt?: Prisma.attemptUncheckedCreateNestedManyWithoutQuestionsInput
 }
 
@@ -611,6 +739,63 @@ export type questionsScalarWhereInput = {
   explanation?: Prisma.StringNullableFilter<"questions"> | string | null
   marks?: Prisma.IntNullableFilter<"questions"> | number | null
   session_id?: Prisma.UuidNullableFilter<"questions"> | string | null
+  difficulty_level?: Prisma.StringNullableFilter<"questions"> | string | null
+  topic?: Prisma.StringNullableFilter<"questions"> | string | null
+  bank_question_id?: Prisma.UuidNullableFilter<"questions"> | string | null
+}
+
+export type questionsCreateWithoutQuestion_bankInput = {
+  question_id?: string
+  question_type?: string | null
+  question_text?: string | null
+  options?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  correct_answer?: string | null
+  explanation?: string | null
+  marks?: number | null
+  difficulty_level?: string | null
+  topic?: string | null
+  attempt?: Prisma.attemptCreateNestedManyWithoutQuestionsInput
+  interview_sessions?: Prisma.interview_sessionsCreateNestedOneWithoutQuestionsInput
+}
+
+export type questionsUncheckedCreateWithoutQuestion_bankInput = {
+  question_id?: string
+  question_type?: string | null
+  question_text?: string | null
+  options?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  correct_answer?: string | null
+  explanation?: string | null
+  marks?: number | null
+  session_id?: string | null
+  difficulty_level?: string | null
+  topic?: string | null
+  attempt?: Prisma.attemptUncheckedCreateNestedManyWithoutQuestionsInput
+}
+
+export type questionsCreateOrConnectWithoutQuestion_bankInput = {
+  where: Prisma.questionsWhereUniqueInput
+  create: Prisma.XOR<Prisma.questionsCreateWithoutQuestion_bankInput, Prisma.questionsUncheckedCreateWithoutQuestion_bankInput>
+}
+
+export type questionsCreateManyQuestion_bankInputEnvelope = {
+  data: Prisma.questionsCreateManyQuestion_bankInput | Prisma.questionsCreateManyQuestion_bankInput[]
+  skipDuplicates?: boolean
+}
+
+export type questionsUpsertWithWhereUniqueWithoutQuestion_bankInput = {
+  where: Prisma.questionsWhereUniqueInput
+  update: Prisma.XOR<Prisma.questionsUpdateWithoutQuestion_bankInput, Prisma.questionsUncheckedUpdateWithoutQuestion_bankInput>
+  create: Prisma.XOR<Prisma.questionsCreateWithoutQuestion_bankInput, Prisma.questionsUncheckedCreateWithoutQuestion_bankInput>
+}
+
+export type questionsUpdateWithWhereUniqueWithoutQuestion_bankInput = {
+  where: Prisma.questionsWhereUniqueInput
+  data: Prisma.XOR<Prisma.questionsUpdateWithoutQuestion_bankInput, Prisma.questionsUncheckedUpdateWithoutQuestion_bankInput>
+}
+
+export type questionsUpdateManyWithWhereWithoutQuestion_bankInput = {
+  where: Prisma.questionsScalarWhereInput
+  data: Prisma.XOR<Prisma.questionsUpdateManyMutationInput, Prisma.questionsUncheckedUpdateManyWithoutQuestion_bankInput>
 }
 
 export type questionsCreateManyInterview_sessionsInput = {
@@ -621,6 +806,9 @@ export type questionsCreateManyInterview_sessionsInput = {
   correct_answer?: string | null
   explanation?: string | null
   marks?: number | null
+  difficulty_level?: string | null
+  topic?: string | null
+  bank_question_id?: string | null
 }
 
 export type questionsUpdateWithoutInterview_sessionsInput = {
@@ -631,7 +819,10 @@ export type questionsUpdateWithoutInterview_sessionsInput = {
   correct_answer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   marks?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  difficulty_level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attempt?: Prisma.attemptUpdateManyWithoutQuestionsNestedInput
+  question_bank?: Prisma.question_bankUpdateOneWithoutQuestionsNestedInput
 }
 
 export type questionsUncheckedUpdateWithoutInterview_sessionsInput = {
@@ -642,6 +833,9 @@ export type questionsUncheckedUpdateWithoutInterview_sessionsInput = {
   correct_answer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   marks?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  difficulty_level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bank_question_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attempt?: Prisma.attemptUncheckedUpdateManyWithoutQuestionsNestedInput
 }
 
@@ -653,6 +847,63 @@ export type questionsUncheckedUpdateManyWithoutInterview_sessionsInput = {
   correct_answer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   marks?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  difficulty_level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bank_question_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type questionsCreateManyQuestion_bankInput = {
+  question_id?: string
+  question_type?: string | null
+  question_text?: string | null
+  options?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  correct_answer?: string | null
+  explanation?: string | null
+  marks?: number | null
+  session_id?: string | null
+  difficulty_level?: string | null
+  topic?: string | null
+}
+
+export type questionsUpdateWithoutQuestion_bankInput = {
+  question_id?: Prisma.StringFieldUpdateOperationsInput | string
+  question_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  question_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  options?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  correct_answer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  marks?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  difficulty_level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attempt?: Prisma.attemptUpdateManyWithoutQuestionsNestedInput
+  interview_sessions?: Prisma.interview_sessionsUpdateOneWithoutQuestionsNestedInput
+}
+
+export type questionsUncheckedUpdateWithoutQuestion_bankInput = {
+  question_id?: Prisma.StringFieldUpdateOperationsInput | string
+  question_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  question_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  options?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  correct_answer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  marks?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  difficulty_level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attempt?: Prisma.attemptUncheckedUpdateManyWithoutQuestionsNestedInput
+}
+
+export type questionsUncheckedUpdateManyWithoutQuestion_bankInput = {
+  question_id?: Prisma.StringFieldUpdateOperationsInput | string
+  question_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  question_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  options?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  correct_answer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  explanation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  marks?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  difficulty_level?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -695,8 +946,12 @@ export type questionsSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   explanation?: boolean
   marks?: boolean
   session_id?: boolean
+  difficulty_level?: boolean
+  topic?: boolean
+  bank_question_id?: boolean
   attempt?: boolean | Prisma.questions$attemptArgs<ExtArgs>
   interview_sessions?: boolean | Prisma.questions$interview_sessionsArgs<ExtArgs>
+  question_bank?: boolean | Prisma.questions$question_bankArgs<ExtArgs>
   _count?: boolean | Prisma.QuestionsCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["questions"]>
 
@@ -709,7 +964,11 @@ export type questionsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   explanation?: boolean
   marks?: boolean
   session_id?: boolean
+  difficulty_level?: boolean
+  topic?: boolean
+  bank_question_id?: boolean
   interview_sessions?: boolean | Prisma.questions$interview_sessionsArgs<ExtArgs>
+  question_bank?: boolean | Prisma.questions$question_bankArgs<ExtArgs>
 }, ExtArgs["result"]["questions"]>
 
 export type questionsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -721,7 +980,11 @@ export type questionsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   explanation?: boolean
   marks?: boolean
   session_id?: boolean
+  difficulty_level?: boolean
+  topic?: boolean
+  bank_question_id?: boolean
   interview_sessions?: boolean | Prisma.questions$interview_sessionsArgs<ExtArgs>
+  question_bank?: boolean | Prisma.questions$question_bankArgs<ExtArgs>
 }, ExtArgs["result"]["questions"]>
 
 export type questionsSelectScalar = {
@@ -733,19 +996,25 @@ export type questionsSelectScalar = {
   explanation?: boolean
   marks?: boolean
   session_id?: boolean
+  difficulty_level?: boolean
+  topic?: boolean
+  bank_question_id?: boolean
 }
 
-export type questionsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"question_id" | "question_type" | "question_text" | "options" | "correct_answer" | "explanation" | "marks" | "session_id", ExtArgs["result"]["questions"]>
+export type questionsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"question_id" | "question_type" | "question_text" | "options" | "correct_answer" | "explanation" | "marks" | "session_id" | "difficulty_level" | "topic" | "bank_question_id", ExtArgs["result"]["questions"]>
 export type questionsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attempt?: boolean | Prisma.questions$attemptArgs<ExtArgs>
   interview_sessions?: boolean | Prisma.questions$interview_sessionsArgs<ExtArgs>
+  question_bank?: boolean | Prisma.questions$question_bankArgs<ExtArgs>
   _count?: boolean | Prisma.QuestionsCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type questionsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   interview_sessions?: boolean | Prisma.questions$interview_sessionsArgs<ExtArgs>
+  question_bank?: boolean | Prisma.questions$question_bankArgs<ExtArgs>
 }
 export type questionsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   interview_sessions?: boolean | Prisma.questions$interview_sessionsArgs<ExtArgs>
+  question_bank?: boolean | Prisma.questions$question_bankArgs<ExtArgs>
 }
 
 export type $questionsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -753,6 +1022,7 @@ export type $questionsPayload<ExtArgs extends runtime.Types.Extensions.InternalA
   objects: {
     attempt: Prisma.$attemptPayload<ExtArgs>[]
     interview_sessions: Prisma.$interview_sessionsPayload<ExtArgs> | null
+    question_bank: Prisma.$question_bankPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     question_id: string
@@ -763,6 +1033,9 @@ export type $questionsPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     explanation: string | null
     marks: number | null
     session_id: string | null
+    difficulty_level: string | null
+    topic: string | null
+    bank_question_id: string | null
   }, ExtArgs["result"]["questions"]>
   composites: {}
 }
@@ -1159,6 +1432,7 @@ export interface Prisma__questionsClient<T, Null = never, ExtArgs extends runtim
   readonly [Symbol.toStringTag]: "PrismaPromise"
   attempt<T extends Prisma.questions$attemptArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.questions$attemptArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$attemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   interview_sessions<T extends Prisma.questions$interview_sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.questions$interview_sessionsArgs<ExtArgs>>): Prisma.Prisma__interview_sessionsClient<runtime.Types.Result.GetResult<Prisma.$interview_sessionsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  question_bank<T extends Prisma.questions$question_bankArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.questions$question_bankArgs<ExtArgs>>): Prisma.Prisma__question_bankClient<runtime.Types.Result.GetResult<Prisma.$question_bankPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1196,6 +1470,9 @@ export interface questionsFieldRefs {
   readonly explanation: Prisma.FieldRef<"questions", 'String'>
   readonly marks: Prisma.FieldRef<"questions", 'Int'>
   readonly session_id: Prisma.FieldRef<"questions", 'String'>
+  readonly difficulty_level: Prisma.FieldRef<"questions", 'String'>
+  readonly topic: Prisma.FieldRef<"questions", 'String'>
+  readonly bank_question_id: Prisma.FieldRef<"questions", 'String'>
 }
     
 
@@ -1637,6 +1914,25 @@ export type questions$interview_sessionsArgs<ExtArgs extends runtime.Types.Exten
    */
   include?: Prisma.interview_sessionsInclude<ExtArgs> | null
   where?: Prisma.interview_sessionsWhereInput
+}
+
+/**
+ * questions.question_bank
+ */
+export type questions$question_bankArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the question_bank
+   */
+  select?: Prisma.question_bankSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the question_bank
+   */
+  omit?: Prisma.question_bankOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.question_bankInclude<ExtArgs> | null
+  where?: Prisma.question_bankWhereInput
 }
 
 /**

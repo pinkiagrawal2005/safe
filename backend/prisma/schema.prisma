@@ -13,6 +13,7 @@ model attempt {
   user_answer        String?
   is_correct         Boolean?
   score              Decimal?            @db.Decimal(5, 2)
+  evaluation         Json?
   answered_at        DateTime?           @db.Timestamp(6)
   session_id         String?             @db.Uuid
   questions          questions?          @relation(fields: [question_id], references: [question_id], onDelete: NoAction, onUpdate: NoAction)

@@ -60,6 +60,7 @@ export type AttemptCountAggregateOutputType = {
   user_answer: number
   is_correct: number
   score: number
+  evaluation: number
   answered_at: number
   session_id: number
   _all: number
@@ -100,6 +101,7 @@ export type AttemptCountAggregateInputType = {
   user_answer?: true
   is_correct?: true
   score?: true
+  evaluation?: true
   answered_at?: true
   session_id?: true
   _all?: true
@@ -197,6 +199,7 @@ export type AttemptGroupByOutputType = {
   user_answer: string | null
   is_correct: boolean | null
   score: runtime.Decimal | null
+  evaluation: runtime.JsonValue | null
   answered_at: Date | null
   session_id: string | null
   _count: AttemptCountAggregateOutputType | null
@@ -230,6 +233,7 @@ export type attemptWhereInput = {
   user_answer?: Prisma.StringNullableFilter<"attempt"> | string | null
   is_correct?: Prisma.BoolNullableFilter<"attempt"> | boolean | null
   score?: Prisma.DecimalNullableFilter<"attempt"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  evaluation?: Prisma.JsonNullableFilter<"attempt">
   answered_at?: Prisma.DateTimeNullableFilter<"attempt"> | Date | string | null
   session_id?: Prisma.UuidNullableFilter<"attempt"> | string | null
   questions?: Prisma.XOR<Prisma.QuestionsNullableScalarRelationFilter, Prisma.questionsWhereInput> | null
@@ -242,6 +246,7 @@ export type attemptOrderByWithRelationInput = {
   user_answer?: Prisma.SortOrderInput | Prisma.SortOrder
   is_correct?: Prisma.SortOrderInput | Prisma.SortOrder
   score?: Prisma.SortOrderInput | Prisma.SortOrder
+  evaluation?: Prisma.SortOrderInput | Prisma.SortOrder
   answered_at?: Prisma.SortOrderInput | Prisma.SortOrder
   session_id?: Prisma.SortOrderInput | Prisma.SortOrder
   questions?: Prisma.questionsOrderByWithRelationInput
@@ -257,6 +262,7 @@ export type attemptWhereUniqueInput = Prisma.AtLeast<{
   user_answer?: Prisma.StringNullableFilter<"attempt"> | string | null
   is_correct?: Prisma.BoolNullableFilter<"attempt"> | boolean | null
   score?: Prisma.DecimalNullableFilter<"attempt"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  evaluation?: Prisma.JsonNullableFilter<"attempt">
   answered_at?: Prisma.DateTimeNullableFilter<"attempt"> | Date | string | null
   session_id?: Prisma.UuidNullableFilter<"attempt"> | string | null
   questions?: Prisma.XOR<Prisma.QuestionsNullableScalarRelationFilter, Prisma.questionsWhereInput> | null
@@ -269,6 +275,7 @@ export type attemptOrderByWithAggregationInput = {
   user_answer?: Prisma.SortOrderInput | Prisma.SortOrder
   is_correct?: Prisma.SortOrderInput | Prisma.SortOrder
   score?: Prisma.SortOrderInput | Prisma.SortOrder
+  evaluation?: Prisma.SortOrderInput | Prisma.SortOrder
   answered_at?: Prisma.SortOrderInput | Prisma.SortOrder
   session_id?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.attemptCountOrderByAggregateInput
@@ -287,6 +294,7 @@ export type attemptScalarWhereWithAggregatesInput = {
   user_answer?: Prisma.StringNullableWithAggregatesFilter<"attempt"> | string | null
   is_correct?: Prisma.BoolNullableWithAggregatesFilter<"attempt"> | boolean | null
   score?: Prisma.DecimalNullableWithAggregatesFilter<"attempt"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  evaluation?: Prisma.JsonNullableWithAggregatesFilter<"attempt">
   answered_at?: Prisma.DateTimeNullableWithAggregatesFilter<"attempt"> | Date | string | null
   session_id?: Prisma.UuidNullableWithAggregatesFilter<"attempt"> | string | null
 }
@@ -296,6 +304,7 @@ export type attemptCreateInput = {
   user_answer?: string | null
   is_correct?: boolean | null
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  evaluation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   answered_at?: Date | string | null
   questions?: Prisma.questionsCreateNestedOneWithoutAttemptInput
   interview_sessions?: Prisma.interview_sessionsCreateNestedOneWithoutAttemptInput
@@ -307,6 +316,7 @@ export type attemptUncheckedCreateInput = {
   user_answer?: string | null
   is_correct?: boolean | null
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  evaluation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   answered_at?: Date | string | null
   session_id?: string | null
 }
@@ -316,6 +326,7 @@ export type attemptUpdateInput = {
   user_answer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_correct?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   score?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  evaluation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   answered_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   questions?: Prisma.questionsUpdateOneWithoutAttemptNestedInput
   interview_sessions?: Prisma.interview_sessionsUpdateOneWithoutAttemptNestedInput
@@ -327,6 +338,7 @@ export type attemptUncheckedUpdateInput = {
   user_answer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_correct?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   score?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  evaluation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   answered_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -337,6 +349,7 @@ export type attemptCreateManyInput = {
   user_answer?: string | null
   is_correct?: boolean | null
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  evaluation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   answered_at?: Date | string | null
   session_id?: string | null
 }
@@ -346,6 +359,7 @@ export type attemptUpdateManyMutationInput = {
   user_answer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_correct?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   score?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  evaluation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   answered_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -355,6 +369,7 @@ export type attemptUncheckedUpdateManyInput = {
   user_answer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_correct?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   score?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  evaluation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   answered_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -365,6 +380,7 @@ export type attemptCountOrderByAggregateInput = {
   user_answer?: Prisma.SortOrder
   is_correct?: Prisma.SortOrder
   score?: Prisma.SortOrder
+  evaluation?: Prisma.SortOrder
   answered_at?: Prisma.SortOrder
   session_id?: Prisma.SortOrder
 }
@@ -520,6 +536,7 @@ export type attemptCreateWithoutInterview_sessionsInput = {
   user_answer?: string | null
   is_correct?: boolean | null
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  evaluation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   answered_at?: Date | string | null
   questions?: Prisma.questionsCreateNestedOneWithoutAttemptInput
 }
@@ -530,6 +547,7 @@ export type attemptUncheckedCreateWithoutInterview_sessionsInput = {
   user_answer?: string | null
   is_correct?: boolean | null
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  evaluation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   answered_at?: Date | string | null
 }
 
@@ -568,6 +586,7 @@ export type attemptScalarWhereInput = {
   user_answer?: Prisma.StringNullableFilter<"attempt"> | string | null
   is_correct?: Prisma.BoolNullableFilter<"attempt"> | boolean | null
   score?: Prisma.DecimalNullableFilter<"attempt"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  evaluation?: Prisma.JsonNullableFilter<"attempt">
   answered_at?: Prisma.DateTimeNullableFilter<"attempt"> | Date | string | null
   session_id?: Prisma.UuidNullableFilter<"attempt"> | string | null
 }
@@ -577,6 +596,7 @@ export type attemptCreateWithoutQuestionsInput = {
   user_answer?: string | null
   is_correct?: boolean | null
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  evaluation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   answered_at?: Date | string | null
   interview_sessions?: Prisma.interview_sessionsCreateNestedOneWithoutAttemptInput
 }
@@ -586,6 +606,7 @@ export type attemptUncheckedCreateWithoutQuestionsInput = {
   user_answer?: string | null
   is_correct?: boolean | null
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  evaluation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   answered_at?: Date | string | null
   session_id?: string | null
 }
@@ -622,6 +643,7 @@ export type attemptCreateManyInterview_sessionsInput = {
   user_answer?: string | null
   is_correct?: boolean | null
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  evaluation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   answered_at?: Date | string | null
 }
 
@@ -630,6 +652,7 @@ export type attemptUpdateWithoutInterview_sessionsInput = {
   user_answer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_correct?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   score?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  evaluation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   answered_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   questions?: Prisma.questionsUpdateOneWithoutAttemptNestedInput
 }
@@ -640,6 +663,7 @@ export type attemptUncheckedUpdateWithoutInterview_sessionsInput = {
   user_answer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_correct?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   score?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  evaluation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   answered_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -649,6 +673,7 @@ export type attemptUncheckedUpdateManyWithoutInterview_sessionsInput = {
   user_answer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_correct?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   score?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  evaluation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   answered_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -657,6 +682,7 @@ export type attemptCreateManyQuestionsInput = {
   user_answer?: string | null
   is_correct?: boolean | null
   score?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  evaluation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   answered_at?: Date | string | null
   session_id?: string | null
 }
@@ -666,6 +692,7 @@ export type attemptUpdateWithoutQuestionsInput = {
   user_answer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_correct?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   score?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  evaluation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   answered_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   interview_sessions?: Prisma.interview_sessionsUpdateOneWithoutAttemptNestedInput
 }
@@ -675,6 +702,7 @@ export type attemptUncheckedUpdateWithoutQuestionsInput = {
   user_answer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_correct?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   score?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  evaluation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   answered_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -684,6 +712,7 @@ export type attemptUncheckedUpdateManyWithoutQuestionsInput = {
   user_answer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_correct?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   score?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  evaluation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   answered_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   session_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -696,6 +725,7 @@ export type attemptSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   user_answer?: boolean
   is_correct?: boolean
   score?: boolean
+  evaluation?: boolean
   answered_at?: boolean
   session_id?: boolean
   questions?: boolean | Prisma.attempt$questionsArgs<ExtArgs>
@@ -708,6 +738,7 @@ export type attemptSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   user_answer?: boolean
   is_correct?: boolean
   score?: boolean
+  evaluation?: boolean
   answered_at?: boolean
   session_id?: boolean
   questions?: boolean | Prisma.attempt$questionsArgs<ExtArgs>
@@ -720,6 +751,7 @@ export type attemptSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   user_answer?: boolean
   is_correct?: boolean
   score?: boolean
+  evaluation?: boolean
   answered_at?: boolean
   session_id?: boolean
   questions?: boolean | Prisma.attempt$questionsArgs<ExtArgs>
@@ -732,11 +764,12 @@ export type attemptSelectScalar = {
   user_answer?: boolean
   is_correct?: boolean
   score?: boolean
+  evaluation?: boolean
   answered_at?: boolean
   session_id?: boolean
 }
 
-export type attemptOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"attempt_id" | "question_id" | "user_answer" | "is_correct" | "score" | "answered_at" | "session_id", ExtArgs["result"]["attempt"]>
+export type attemptOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"attempt_id" | "question_id" | "user_answer" | "is_correct" | "score" | "evaluation" | "answered_at" | "session_id", ExtArgs["result"]["attempt"]>
 export type attemptInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   questions?: boolean | Prisma.attempt$questionsArgs<ExtArgs>
   interview_sessions?: boolean | Prisma.attempt$interview_sessionsArgs<ExtArgs>
@@ -762,6 +795,7 @@ export type $attemptPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     user_answer: string | null
     is_correct: boolean | null
     score: runtime.Decimal | null
+    evaluation: runtime.JsonValue | null
     answered_at: Date | null
     session_id: string | null
   }, ExtArgs["result"]["attempt"]>
@@ -1194,6 +1228,7 @@ export interface attemptFieldRefs {
   readonly user_answer: Prisma.FieldRef<"attempt", 'String'>
   readonly is_correct: Prisma.FieldRef<"attempt", 'Boolean'>
   readonly score: Prisma.FieldRef<"attempt", 'Decimal'>
+  readonly evaluation: Prisma.FieldRef<"attempt", 'Json'>
   readonly answered_at: Prisma.FieldRef<"attempt", 'DateTime'>
   readonly session_id: Prisma.FieldRef<"attempt", 'String'>
 }

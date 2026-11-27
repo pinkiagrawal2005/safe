@@ -403,7 +403,8 @@ export const ModelName = {
   interviews: 'interviews',
   questions: 'questions',
   userprogress: 'userprogress',
-  users: 'users'
+  users: 'users',
+  question_bank: 'question_bank'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -419,7 +420,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "attempt" | "feedback" | "interview_sessions" | "interviews" | "questions" | "userprogress" | "users"
+    modelProps: "attempt" | "feedback" | "interview_sessions" | "interviews" | "questions" | "userprogress" | "users" | "question_bank"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -941,6 +942,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    question_bank: {
+      payload: Prisma.$question_bankPayload<ExtArgs>
+      fields: Prisma.question_bankFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.question_bankFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$question_bankPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.question_bankFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$question_bankPayload>
+        }
+        findFirst: {
+          args: Prisma.question_bankFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$question_bankPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.question_bankFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$question_bankPayload>
+        }
+        findMany: {
+          args: Prisma.question_bankFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$question_bankPayload>[]
+        }
+        create: {
+          args: Prisma.question_bankCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$question_bankPayload>
+        }
+        createMany: {
+          args: Prisma.question_bankCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.question_bankCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$question_bankPayload>[]
+        }
+        delete: {
+          args: Prisma.question_bankDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$question_bankPayload>
+        }
+        update: {
+          args: Prisma.question_bankUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$question_bankPayload>
+        }
+        deleteMany: {
+          args: Prisma.question_bankDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.question_bankUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.question_bankUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$question_bankPayload>[]
+        }
+        upsert: {
+          args: Prisma.question_bankUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$question_bankPayload>
+        }
+        aggregate: {
+          args: Prisma.Question_bankAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateQuestion_bank>
+        }
+        groupBy: {
+          args: Prisma.question_bankGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Question_bankGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.question_bankCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Question_bankCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -986,6 +1061,7 @@ export const AttemptScalarFieldEnum = {
   user_answer: 'user_answer',
   is_correct: 'is_correct',
   score: 'score',
+  evaluation: 'evaluation',
   answered_at: 'answered_at',
   session_id: 'session_id'
 } as const
@@ -1026,7 +1102,8 @@ export const InterviewsScalarFieldEnum = {
   difficulty_level: 'difficulty_level',
   status: 'status',
   created_at: 'created_at',
-  updated_at: 'updated_at'
+  updated_at: 'updated_at',
+  question_types: 'question_types'
 } as const
 
 export type InterviewsScalarFieldEnum = (typeof InterviewsScalarFieldEnum)[keyof typeof InterviewsScalarFieldEnum]
@@ -1040,7 +1117,10 @@ export const QuestionsScalarFieldEnum = {
   correct_answer: 'correct_answer',
   explanation: 'explanation',
   marks: 'marks',
-  session_id: 'session_id'
+  session_id: 'session_id',
+  difficulty_level: 'difficulty_level',
+  topic: 'topic',
+  bank_question_id: 'bank_question_id'
 } as const
 
 export type QuestionsScalarFieldEnum = (typeof QuestionsScalarFieldEnum)[keyof typeof QuestionsScalarFieldEnum]
@@ -1072,6 +1152,25 @@ export const UsersScalarFieldEnum = {
 export type UsersScalarFieldEnum = (typeof UsersScalarFieldEnum)[keyof typeof UsersScalarFieldEnum]
 
 
+export const Question_bankScalarFieldEnum = {
+  bank_question_id: 'bank_question_id',
+  question_type: 'question_type',
+  question_text: 'question_text',
+  options: 'options',
+  correct_answer: 'correct_answer',
+  explanation: 'explanation',
+  marks: 'marks',
+  difficulty_level: 'difficulty_level',
+  topic: 'topic',
+  source_type: 'source_type',
+  is_verified: 'is_verified',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Question_bankScalarFieldEnum = (typeof Question_bankScalarFieldEnum)[keyof typeof Question_bankScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1096,14 +1195,6 @@ export const QueryMode = {
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
-export const NullsOrder = {
-  first: 'first',
-  last: 'last'
-} as const
-
-export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
-
-
 export const JsonNullValueFilter = {
   DbNull: DbNull,
   JsonNull: JsonNull,
@@ -1111,6 +1202,14 @@ export const JsonNullValueFilter = {
 } as const
 
 export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
 
@@ -1155,6 +1254,20 @@ export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMo
 
 
 /**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
  * Reference to a field of type 'DateTime'
  */
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -1179,20 +1292,6 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-    
-
-
-/**
- * Reference to a field of type 'Json'
- */
-export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-/**
- * Reference to a field of type 'QueryMode'
- */
-export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -1367,6 +1466,7 @@ export type GlobalOmitConfig = {
   questions?: Prisma.questionsOmit
   userprogress?: Prisma.userprogressOmit
   users?: Prisma.usersOmit
+  question_bank?: Prisma.question_bankOmit
 }
 
 /* Types for Logging */
